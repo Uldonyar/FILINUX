@@ -1,0 +1,102 @@
+# ===== FILINUX: paquetes instalados en el sistema (solo lo básico) =====
+
+# --- Sistema live y base ---
+live-boot
+live-config
+live-config-systemd
+user-setup
+systemd-sysv
+dbus-user-session
+sudo
+locales
+keyboard-configuration
+console-setup
+tzdata
+ca-certificates
+pciutils
+usbutils
+nano
+less
+bash-completion
+wget
+curl
+unzip
+zip
+xz-utils
+
+# --- Servidor gráfico y acceso ---
+xserver-xorg
+xserver-xorg-input-all
+xserver-xorg-video-all
+lightdm
+lightdm-gtk-greeter
+polkitd
+pkexec
+
+# --- Escritorio MATE (núcleo) ---
+mate-desktop-environment-core
+mate-polkit
+mate-power-manager
+mate-media
+mate-notification-daemon
+mate-system-monitor
+mate-themes
+mate-icon-theme
+mate-calc
+mate-utils
+pluma
+engrampa
+eom
+atril
+caja
+mate-terminal
+librsvg2-common
+gtk-update-icon-cache
+libglib2.0-bin
+dconf-cli
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-utils
+zenity
+
+# --- Disco, USB y montaje ---
+gvfs
+gvfs-backends
+udisks2
+
+# --- Red ---
+network-manager
+network-manager-gnome
+
+# --- Sonido ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+
+# --- Navegador (con traducciones de los idiomas del menú de arranque) ---
+firefox-esr
+firefox-esr-l10n-es-es
+firefox-esr-l10n-es-mx
+firefox-esr-l10n-ca
+firefox-esr-l10n-gl
+firefox-esr-l10n-eu
+firefox-esr-l10n-en-gb
+firefox-esr-l10n-fr
+firefox-esr-l10n-de
+firefox-esr-l10n-it
+firefox-esr-l10n-pt-pt
+firefox-esr-l10n-pt-br
+
+# --- Fuentes ---
+fonts-dejavu
+fonts-liberation2
+fonts-noto-color-emoji
+
+# --- Instalador gráfico ---
+calamares
+calamares-settings-debian
+rsync
+dosfstools
+btrfs-progs
+e2fsprogs

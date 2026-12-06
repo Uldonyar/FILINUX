@@ -1,0 +1,4 @@
+# Para instalaciones cifradas con Calamares (va en la ISO)
+cryptsetup
+cryptsetup-initramfs
+keyutils

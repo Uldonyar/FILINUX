@@ -1,0 +1,13 @@
+# Ajustes por defecto del escritorio MATE en FILINUX
+[org.mate.background]
+picture-filename='/usr/share/backgrounds/filinux/filinux-wallpaper.jpg'
+picture-options='zoom'
+primary-color='#07121d'
+secondary-color='#07121d'
+
+[org.mate.interface]
+icon-theme='FILINUX'
+gtk-theme='BlackMATE'
+
+[org.mate.Marco.general]
+theme='BlackMATE'

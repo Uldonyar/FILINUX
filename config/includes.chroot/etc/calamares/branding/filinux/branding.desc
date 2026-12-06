@@ -1,0 +1,39 @@
+---
+componentName:   filinux
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+
+strings:
+    productName:         FILINUX
+    shortProductName:    FILINUX
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       FILINUX 1.0
+    shortVersionedName:  FILINUX 1.0
+    bootloaderEntryName: FILINUX
+    productUrl:          https://www.debian.org
+    supportUrl:          https://www.debian.org/support
+    knownIssuesUrl:      https://bugs.debian.org
+    releaseNotesUrl:     https://www.debian.org/releases/trixie/releasenotes
+    donateUrl:           https://www.debian.org/donations
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "filinux-logo.png"
+    productIcon:         "filinux-logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#07121d"
+   SidebarText:              "#d8f6ff"
+   SidebarTextCurrent:       "#07121d"
+   SidebarBackgroundCurrent: "#42d4ff"

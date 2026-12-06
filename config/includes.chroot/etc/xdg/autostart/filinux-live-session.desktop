@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FILINUX live session
+Exec=/usr/local/bin/filinux-live-session
+NoDisplay=true
+OnlyShowIn=MATE;
+X-MATE-Autostart-Phase=Application

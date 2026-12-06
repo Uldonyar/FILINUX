@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Proprietary drivers
+Name[es]=Controladores privativos
+Name[ca]=Controladors privatius
+Name[gl]=Controladores privativos
+Comment=Install optional proprietary drivers and firmware (NVIDIA, Wi-Fi…)
+Comment[es]=Instala controladores y firmware privativos opcionales (NVIDIA, Wi-Fi…)
+Exec=/usr/local/bin/filinux-drivers
+Icon=filinux
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=driver;nvidia;firmware;wifi;controlador;privativo;

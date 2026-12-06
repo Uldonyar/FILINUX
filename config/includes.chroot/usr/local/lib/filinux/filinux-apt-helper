@@ -1,0 +1,112 @@
+#!/bin/bash
+# FILINUX - ayudante con privilegios (se lanza con pkexec).
+# Solo acepta opciones de una lista cerrada; nunca nombres de paquete libres.
+#   filinux-apt-helper drivers <opción>...
+#   filinux-apt-helper retro   <opción>...
+set -u
+export DEBIAN_FRONTEND=noninteractive
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+log()  { echo "# $*"; }
+die()  { echo "ERROR: $*" >&2; exit 1; }
+
+[ "$(id -u)" -eq 0 ] || die "Hay que ejecutarlo como root."
+
+CODENAME=$(. /etc/os-release; echo "${VERSION_CODENAME:-trixie}")
+EXTRA_LIST=/etc/apt/sources.list.d/filinux-extra.list
+
+enable_extra_components() {
+	# Añade contrib, non-free y non-free-firmware (no toca el resto de fuentes)
+	if [ ! -f "$EXTRA_LIST" ]; then
+		log "Activando los repositorios contrib y non-free de Debian…"
+		cat > "$EXTRA_LIST" <<EOF
+# Añadido por las herramientas de FILINUX (controladores privativos / emuladores)
+deb http://deb.debian.org/debian ${CODENAME} contrib non-free non-free-firmware
+deb http://deb.debian.org/debian ${CODENAME}-updates contrib non-free non-free-firmware
+deb http://security.debian.org/debian-security ${CODENAME}-security contrib non-free non-free-firmware
+EOF
+	fi
+	log "Actualizando la lista de paquetes…"
+	apt-get update || die "No se pudo actualizar la lista de paquetes. ¿Hay conexión a Internet?"
+}
+
+kernel_headers() {
+	# Cabeceras del kernel para compilar módulos (NVIDIA, Broadcom wl)
+	local running="linux-headers-$(uname -r)"
+	if apt-cache show "$running" >/dev/null 2>&1; then
+		echo "$running linux-headers-amd64"
+	else
+		echo "linux-headers-amd64"
+	fi
+}
+
+PKGS=()
+add() { PKGS+=("$@"); }
+
+do_drivers() {
+	local opt nvpkg run_isenkram=0
+	enable_extra_components
+	for opt in "$@"; do
+		case "$opt" in
+			auto)        run_isenkram=1 ;;
+			fw-misc)     add firmware-misc-nonfree ;;
+			fw-amd)      add firmware-amd-graphics ;;
+			fw-iwlwifi)  add firmware-iwlwifi ;;
+			fw-realtek)  add firmware-realtek ;;
+			fw-atheros)  add firmware-atheros ;;
+			fw-brcm)     add firmware-brcm80211 ;;
+			fw-sof)      add firmware-sof-signed ;;
+			bcm-sta)     add broadcom-sta-dkms $(kernel_headers) ;;
+			ucode-intel) add intel-microcode ;;
+			ucode-amd)   add amd64-microcode ;;
+			nvidia)
+				log "Detectando la tarjeta NVIDIA…"
+				apt-get install -y nvidia-detect || die "No se pudo instalar nvidia-detect."
+				nvpkg=$(nvidia-detect 2>/dev/null | grep -Eo '^[[:space:]]*nvidia-[a-z0-9-]*driver[a-z0-9-]*' | tr -d '[:space:]' | head -n1)
+				if [ -z "$nvpkg" ]; then
+					nvidia-detect || true
+					die "nvidia-detect no ha encontrado un driver privativo adecuado para esta tarjeta."
+				fi
+				log "Driver recomendado: $nvpkg"
+				add "$nvpkg" firmware-misc-nonfree $(kernel_headers)
+				;;
+			*) die "Opción desconocida: $opt" ;;
+		esac
+	done
+
+	if [ ${#PKGS[@]} -gt 0 ]; then
+		log "Instalando: ${PKGS[*]}"
+		apt-get install -y "${PKGS[@]}" || die "Falló la instalación de paquetes."
+	fi
+	if [ "$run_isenkram" -eq 1 ]; then
+		log "Buscando firmware que falte para este equipo…"
+		apt-get install -y isenkram-cli || die "No se pudo instalar isenkram-cli."
+		isenkram-autoinstall-firmware || true
+	fi
+}
+
+do_retro() {
+	local opt
+	enable_extra_components
+	for opt in "$@"; do
+		case "$opt" in
+			mame) add mame ;;
+			fuse) add fuse-emulator-gtk fuse-emulator-utils ;;
+			roms) add spectrum-roms ;;
+			*) die "Opción desconocida: $opt" ;;
+		esac
+	done
+	[ ${#PKGS[@]} -gt 0 ] || die "No se ha elegido nada."
+	log "Instalando: ${PKGS[*]}"
+	apt-get install -y "${PKGS[@]}" || die "Falló la instalación de paquetes."
+}
+
+[ $# -ge 2 ] || die "Uso: $0 drivers|retro <opción>..."
+MODE=$1; shift
+case "$MODE" in
+	drivers) do_drivers "$@" ;;
+	retro)   do_retro "$@" ;;
+	*) die "Modo desconocido: $MODE" ;;
+esac
+log "Terminado."
+exit 0

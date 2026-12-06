@@ -1,0 +1,48 @@
+#!/bin/bash
+# FILINUX - Instalar controladores y firmware privativos (opcional)
+TITLE="Controladores privativos - FILINUX"
+. /usr/local/lib/filinux/common.sh
+
+PCI=$(lspci -nn 2>/dev/null)
+USB=$(lsusb 2>/dev/null)
+GPU=$(echo "$PCI" | grep -Ei 'vga|3d controller|display')
+NET=$(echo "$PCI" | grep -Ei 'network|ethernet|wireless'; echo "$USB")
+CPU=$(grep -m1 vendor_id /proc/cpuinfo)
+
+det() { if eval "$1"; then echo TRUE; else echo FALSE; fi; }
+D_NVIDIA=$(det 'echo "$GPU" | grep -qi nvidia')
+D_AMD=$(det 'echo "$GPU" | grep -Eqi "\[1002:|AMD|ATI"')
+D_IWL=$(det 'echo "$PCI" | grep -Ei "network controller|wireless" | grep -qi intel')
+D_RTL=$(det 'echo "$NET" | grep -qi realtek')
+D_ATH=$(det 'echo "$NET" | grep -Eqi "atheros|qualcomm"')
+D_BRCM=$(det 'echo "$NET" | grep -Eqi "broadcom|\[14e4:"')
+D_UINTEL=$(det 'echo "$CPU" | grep -q GenuineIntel')
+D_UAMD=$(det 'echo "$CPU" | grep -q AuthenticAMD')
+
+need_internet
+
+SEL=$(zenity --list --checklist --title="$TITLE" --width=760 --height=520 \
+	--text="FILINUX no trae software privativo instalado.\nMarca lo que quieras añadir (lo detectado en este equipo ya viene marcado):" \
+	--column="" --column="id" --column="Componente" --column="Detectado" \
+	--hide-column=2 --print-column=2 --separator=" " \
+	FALSE        auto        "Detectar e instalar automáticamente el firmware que falta (isenkram)" "-" \
+	"$D_NVIDIA"  nvidia      "Driver privativo NVIDIA (elige la versión adecuada automáticamente)" "$( [ $D_NVIDIA = TRUE ] && echo Sí || echo No )" \
+	"$D_AMD"     fw-amd      "Firmware para gráficas AMD / Radeon" "$( [ $D_AMD = TRUE ] && echo Sí || echo No )" \
+	"$D_IWL"     fw-iwlwifi  "Firmware Wi-Fi Intel" "$( [ $D_IWL = TRUE ] && echo Sí || echo No )" \
+	"$D_RTL"     fw-realtek  "Firmware Realtek (Wi-Fi, red, Bluetooth)" "$( [ $D_RTL = TRUE ] && echo Sí || echo No )" \
+	"$D_ATH"     fw-atheros  "Firmware Atheros / Qualcomm" "$( [ $D_ATH = TRUE ] && echo Sí || echo No )" \
+	"$D_BRCM"    fw-brcm     "Firmware Broadcom (brcm80211)" "$( [ $D_BRCM = TRUE ] && echo Sí || echo No )" \
+	FALSE        bcm-sta     "Driver Broadcom 'wl' (alternativa para Wi-Fi Broadcom antiguos)" "-" \
+	FALSE        fw-sof      "Firmware de sonido para portátiles modernos (SOF)" "-" \
+	FALSE        fw-misc     "Firmware variado (firmware-misc-nonfree)" "-" \
+	"$D_UINTEL"  ucode-intel "Microcódigo del procesador Intel" "$( [ $D_UINTEL = TRUE ] && echo Sí || echo No )" \
+	"$D_UAMD"    ucode-amd   "Microcódigo del procesador AMD" "$( [ $D_UAMD = TRUE ] && echo Sí || echo No )" \
+) || exit 0
+
+[ -n "$SEL" ] || { zenity --info --title="$TITLE" --text="No has marcado nada."; exit 0; }
+
+live_warning
+if run_helper drivers $SEL; then
+	zenity --info --title="$TITLE" --width=400 \
+		--text="Instalación terminada.\n\nReinicia el equipo para que los controladores se activen."
+fi

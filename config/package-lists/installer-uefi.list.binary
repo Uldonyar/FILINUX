@@ -1,0 +1,5 @@
+# Para Calamares en equipos UEFI (va en la ISO, no se instala en el live)
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+efibootmgr

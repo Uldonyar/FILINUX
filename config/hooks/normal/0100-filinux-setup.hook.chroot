@@ -1,0 +1,23 @@
+#!/bin/sh
+# FILINUX: ajustes dentro del sistema (se ejecuta en el chroot durante la compilación)
+set -e
+
+# Permisos de nuestras herramientas
+chmod 0755 /usr/local/bin/filinux-* /usr/local/lib/filinux/filinux-apt-helper
+chmod 0644 /usr/local/lib/filinux/common.sh
+
+# Locales del menú de arranque ya generadas (arranque más rápido)
+for l in es_ES es_MX ca_ES gl_ES eu_ES en_US en_GB fr_FR de_DE it_IT pt_PT pt_BR; do
+	sed -i "s/^# *\(${l}\.UTF-8 UTF-8\)/\1/" /etc/locale.gen
+	grep -q "^${l}\.UTF-8 UTF-8" /etc/locale.gen || echo "${l}.UTF-8 UTF-8" >> /etc/locale.gen
+done
+locale-gen
+
+# Fondo, tema e icono de inicio por defecto
+glib-compile-schemas /usr/share/glib-2.0/schemas
+gtk-update-icon-cache -f -t /usr/share/icons/FILINUX || true
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor || true
+update-desktop-database -q /usr/share/applications || true
+
+# Nombre del sistema en la pantalla de inicio de consola
+printf 'FILINUX (Debian GNU/Linux 13) \\n \\l\n\n' > /etc/issue

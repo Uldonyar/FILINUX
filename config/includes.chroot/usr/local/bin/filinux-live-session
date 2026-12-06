@@ -1,0 +1,15 @@
+#!/bin/sh
+# Se ejecuta al iniciar sesión. Solo actúa en el sistema LIVE.
+grep -qw 'boot=live' /proc/cmdline || exit 0
+
+# En el live no bloqueamos la pantalla ni suspendemos
+gsettings set org.mate.screensaver lock-enabled false 2>/dev/null || true
+gsettings set org.mate.screensaver idle-activation-enabled false 2>/dev/null || true
+gsettings set org.mate.power-manager sleep-display-ac 0 2>/dev/null || true
+gsettings set org.mate.power-manager sleep-computer-ac 0 2>/dev/null || true
+
+# Si se eligió "Instalar FILINUX" en el menú de arranque, abrir el instalador
+if grep -qw 'filinux.install' /proc/cmdline; then
+	sleep 4
+	exec calamares-install-debian
+fi

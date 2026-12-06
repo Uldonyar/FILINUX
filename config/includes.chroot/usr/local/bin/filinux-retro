@@ -1,0 +1,23 @@
+#!/bin/bash
+# FILINUX - Instalar emuladores retro: MAME y FUSE (ZX Spectrum)
+TITLE="Emuladores retro - FILINUX"
+. /usr/local/lib/filinux/common.sh
+
+need_internet
+
+SEL=$(zenity --list --checklist --title="$TITLE" --width=640 --height=330 \
+	--text="Elige qué emuladores quieres instalar:" \
+	--column="" --column="id" --column="Emulador" \
+	--hide-column=2 --print-column=2 --separator=" " \
+	TRUE mame "MAME — emulador de máquinas recreativas" \
+	TRUE fuse "FUSE — emulador de ZX Spectrum (16K, 48K, 128K, +2, +3…)" \
+	TRUE roms "ROMs originales del Spectrum para FUSE (paquete non-free)" \
+) || exit 0
+
+[ -n "$SEL" ] || { zenity --info --title="$TITLE" --text="No has marcado nada."; exit 0; }
+
+live_warning
+if run_helper retro $SEL; then
+	zenity --info --title="$TITLE" --width=420 \
+		--text="Listo. Los encontrarás en el menú <b>Aplicaciones → Juegos</b>.\n\nRecuerda: MAME necesita los ROMs de los juegos, que no se incluyen."
+fi

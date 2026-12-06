@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install MAME and FUSE
+Name[es]=Instalar MAME y FUSE
+Name[ca]=Instal·la MAME i FUSE
+Comment=Install the MAME arcade emulator and the FUSE ZX Spectrum emulator
+Comment[es]=Instala el emulador de recreativas MAME y el emulador de ZX Spectrum FUSE
+Exec=/usr/local/bin/filinux-retro
+Icon=filinux
+Terminal=false
+Categories=Game;Emulator;
+Keywords=mame;fuse;spectrum;arcade;emulador;retro;
