@@ -133,6 +133,10 @@ printer-driver-escpr
 # --- Instalador gráfico ---
 calamares
 calamares-settings-debian
+# herramientas que usa el instalador (las trae Debian como "recomendadas")
+squashfs-tools
+fdisk
+parted
 rsync
 dosfstools
 btrfs-progs
