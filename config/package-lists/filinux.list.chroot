@@ -93,6 +93,43 @@ fonts-dejavu
 fonts-liberation2
 fonts-noto-color-emoji
 
+# --- Firmware y microcódigo privativos (Wi-Fi, Bluetooth, gráficos, sonido) ---
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-intel-sound
+firmware-sof-signed
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-mediatek
+firmware-brcm80211
+firmware-libertas
+firmware-ti-connectivity
+bluez-firmware
+intel-microcode
+amd64-microcode
+
+# --- Impresión: CUPS + gestor gráfico de impresoras ---
+cups
+cups-client
+cups-bsd
+cups-filters
+system-config-printer
+system-config-printer-udev
+python3-smbc
+ipp-usb
+avahi-daemon
+libnss-mdns
+openprinting-ppds
+printer-driver-gutenprint
+printer-driver-hpcups
+printer-driver-brlaser
+printer-driver-splix
+printer-driver-escpr
+
 # --- Instalador gráfico ---
 calamares
 calamares-settings-debian

@@ -12,11 +12,12 @@ Distribución *live* instalable basada en **Debian 13 "trixie"** (amd64) con esc
 - **Instalador gráfico Calamares** con la marca FILINUX (icono en el escritorio del live, o entrada *Instalar FILINUX* del menú de arranque, que lo abre solo).
 - **Solo lo básico**: MATE (núcleo, Caja, terminal, Pluma, visor de imágenes y PDF, calculadora, compresor), Firefox ESR, NetworkManager, sonido PipeWire.
 - **Fondo de escritorio** y **icono de inicio** (menú *Aplicaciones*) de FILINUX. Tema oscuro BlackMATE.
-- **Sin software privativo** instalado y sin repositorios `contrib`/`non-free` activados.
+- **Firmware privativo incluido de serie**: Wi-Fi y Bluetooth (Intel, Realtek, MediaTek, Atheros/Qualcomm, Broadcom, Marvell, TI), gráficos Intel y AMD, sonido de portátiles (SOF) y microcódigo Intel/AMD. Repositorios `contrib non-free non-free-firmware` activados, también en el sistema instalado.
+- **Impresión**: CUPS con el gestor gráfico de impresoras (*Sistema → Administración → Impresión*), detección de impresoras de red y USB sin driver (IPP Everywhere / AirPrint) y drivers para HP, Epson, Brother, Samsung y Gutenprint.
 - Herramientas opcionales en el menú:
-  - **Sistema → Administración → Controladores privativos**: detecta el hardware y permite instalar el driver NVIDIA (elige la versión con `nvidia-detect`), firmware Wi-Fi (Intel, Realtek, Atheros, Broadcom), firmware AMD, sonido SOF, microcódigo de CPU o detección automática de firmware (`isenkram`).
+  - **Sistema → Administración → Controladores privativos**: sobre todo para el driver NVIDIA (elige la versión con `nvidia-detect`); también Broadcom `wl` y detección automática de firmware que falte (`isenkram`).
   - **Juegos → Instalar MAME y FUSE**: MAME, FUSE (ZX Spectrum) y, opcionalmente, las ROMs originales del Spectrum.
-  - Ambas necesitan Internet y activan `contrib non-free non-free-firmware` en `/etc/apt/sources.list.d/filinux-extra.list` solo si se usan.
+  - Ambas necesitan Internet.
 
 Usuario del live: `filinux` (entra solo; la contraseña, si la pide, es `live`).
 

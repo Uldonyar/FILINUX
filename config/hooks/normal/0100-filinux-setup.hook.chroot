@@ -3,7 +3,7 @@
 set -e
 
 # Permisos de nuestras herramientas
-chmod 0755 /usr/local/bin/filinux-* /usr/local/lib/filinux/filinux-apt-helper
+chmod 0755 /usr/local/bin/filinux-* /usr/local/lib/filinux/filinux-apt-helper /usr/sbin/sources-final
 chmod 0644 /usr/local/lib/filinux/common.sh
 
 # Locales del menú de arranque ya generadas (arranque más rápido)

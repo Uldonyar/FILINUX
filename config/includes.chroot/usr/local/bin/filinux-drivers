@@ -22,7 +22,7 @@ D_UAMD=$(det 'echo "$CPU" | grep -q AuthenticAMD')
 need_internet
 
 SEL=$(zenity --list --checklist --title="$TITLE" --width=760 --height=520 \
-	--text="FILINUX no trae software privativo instalado.\nMarca lo que quieras añadir (lo detectado en este equipo ya viene marcado):" \
+	--text="FILINUX ya trae instalado el firmware más común (Wi-Fi, Bluetooth, gráficos Intel/AMD, sonido).\nAquí puedes añadir el driver NVIDIA y otros extras (lo detectado en este equipo viene marcado):" \
 	--column="" --column="id" --column="Componente" --column="Detectado" \
 	--hide-column=2 --print-column=2 --separator=" " \
 	FALSE        auto        "Detectar e instalar automáticamente el firmware que falta (isenkram)" "-" \

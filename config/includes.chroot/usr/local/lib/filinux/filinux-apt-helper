@@ -17,7 +17,9 @@ EXTRA_LIST=/etc/apt/sources.list.d/filinux-extra.list
 
 enable_extra_components() {
 	# Añade contrib, non-free y non-free-firmware (no toca el resto de fuentes)
-	if [ ! -f "$EXTRA_LIST" ]; then
+	# FILINUX ya trae contrib/non-free activados; solo se añade si faltan
+	if ! grep -rqsE '^[^#]*[[:space:]]non-free([[:space:]]|$)|^Components:.*[[:space:]]non-free([[:space:]]|$)' /etc/apt/sources.list /etc/apt/sources.list.d/ \
+	   && [ ! -f "$EXTRA_LIST" ]; then
 		log "Activando los repositorios contrib y non-free de Debian…"
 		cat > "$EXTRA_LIST" <<EOF
 # Añadido por las herramientas de FILINUX (controladores privativos / emuladores)
