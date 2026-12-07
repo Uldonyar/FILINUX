@@ -113,6 +113,7 @@ udisks2
 
 # --- Red ---
 network-manager
+systemd-resolved
 network-manager-gnome
 
 # --- Sonido ---
