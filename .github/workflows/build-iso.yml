@@ -19,16 +19,13 @@ jobs:
       - name: Liberar espacio en disco
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          sudo docker image prune --all --force
+          sudo docker image prune --all --force || true
           df -h /
 
-      - name: Compilar la ISO en Debian 13 (trixie)
+      - name: Compilar la ISO (Ubuntu 26.04 LTS)
         run: |
-          chmod +x build.sh build-docker.sh
-          docker run --rm --privileged \
-            -v "$PWD":/build -w /build \
-            -e SUDO_UID="$(id -u)" -e SUDO_GID="$(id -g)" \
-            debian:trixie bash ./build.sh
+          chmod +x build.sh scripts/*.sh
+          sudo ./build.sh
 
       - name: Guardar el registro de compilación
         if: always()
