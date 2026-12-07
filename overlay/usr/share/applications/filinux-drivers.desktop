@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Additional drivers
+Name[es]=Controladores adicionales
+Name[ca]=Controladors addicionals
+Name[gl]=Controladores adicionais
+Comment=Install additional drivers (NVIDIA, Broadcom…)
+Comment[es]=Instala controladores adicionales (NVIDIA, Broadcom…)
+Exec=/usr/local/bin/filinux-drivers
+Icon=filinux
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=driver;nvidia;firmware;wifi;controlador;privativo;

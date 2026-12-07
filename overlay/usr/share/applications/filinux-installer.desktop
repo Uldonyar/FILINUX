@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install FILINUX
+Name[es]=Instalar FILINUX
+Name[ca]=Instal·la FILINUX
+Name[gl]=Instalar FILINUX
+Name[eu]=Instalatu FILINUX
+Name[fr]=Installer FILINUX
+Name[de]=FILINUX installieren
+Name[it]=Installa FILINUX
+Name[pt]=Instalar FILINUX
+Comment=Install FILINUX on this computer
+Comment[es]=Instala FILINUX en este ordenador
+Exec=/usr/local/bin/filinux-installer
+Icon=filinux
+Terminal=false
+Categories=System;
+Keywords=installer;calamares;instalar;filinux;
+StartupNotify=true

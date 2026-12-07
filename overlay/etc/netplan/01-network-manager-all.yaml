@@ -1,0 +1,4 @@
+# Toda la red la gestiona NetworkManager
+network:
+  version: 2
+  renderer: NetworkManager

@@ -1,0 +1,52 @@
+#!/bin/bash
+# FILINUX (Ubuntu) - ayudante con privilegios, se lanza con pkexec.
+# Solo acepta opciones de una lista cerrada.
+#   filinux-apt-helper drivers <paquete-sugerido-por-ubuntu-drivers>...
+#   filinux-apt-helper retro   mame|fuse|roms ...
+set -u
+export DEBIAN_FRONTEND=noninteractive
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+log() { echo "# $*"; }
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+[ "$(id -u)" -eq 0 ] || die "Hay que ejecutarlo como root."
+[ $# -ge 2 ] || die "Uso: $0 drivers|retro <opción>..."
+
+update_lists() {
+	log "Actualizando la lista de paquetes…"
+	apt-get update || die "No se pudo actualizar la lista de paquetes. ¿Hay conexión a Internet?"
+}
+
+MODE=$1; shift
+PKGS=()
+case "$MODE" in
+	drivers)
+		update_lists
+		log "Comprobando los controladores disponibles para este equipo…"
+		AVAILABLE=$(ubuntu-drivers list 2>/dev/null | sed 's/[ ,].*//')
+		for p in "$@"; do
+			[[ "$p" =~ ^[a-z0-9][a-z0-9.+-]*$ ]] || die "Nombre no válido: $p"
+			echo "$AVAILABLE" | grep -qx "$p" || die "$p no es un controlador sugerido para este equipo."
+			PKGS+=("$p")
+		done
+		;;
+	retro)
+		for p in "$@"; do
+			case "$p" in
+				mame) PKGS+=(mame) ;;
+				fuse) PKGS+=(fuse-emulator-gtk fuse-emulator-utils) ;;
+				roms) PKGS+=(spectrum-roms) ;;
+				*) die "Opción desconocida: $p" ;;
+			esac
+		done
+		update_lists
+		;;
+	*) die "Modo desconocido: $MODE" ;;
+esac
+
+[ ${#PKGS[@]} -gt 0 ] || die "No se ha elegido nada."
+log "Instalando: ${PKGS[*]}"
+apt-get install -y "${PKGS[@]}" || die "Falló la instalación de paquetes."
+log "Terminado."
+exit 0

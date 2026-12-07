@@ -1,0 +1,47 @@
+#!/bin/bash
+# FILINUX (Ubuntu) - Controladores adicionales (NVIDIA, Broadcom, etc.)
+TITLE="Controladores adicionales - FILINUX"
+. /usr/local/lib/filinux/common.sh
+
+need_internet
+
+# Lista de controladores que Ubuntu recomienda para este equipo
+TMP=$(mktemp -d)
+( ubuntu-drivers list > "$TMP/list" 2>/dev/null
+  ubuntu-drivers devices > "$TMP/devices" 2>/dev/null
+  echo 100 ) | zenity --progress --pulsate --auto-close --no-cancel \
+	--title="$TITLE" --text="Buscando controladores para este equipo…" --width=420
+LIST=$(cat "$TMP/list")
+RECOMMENDED=$(awk '/recommended/ {print $3}' "$TMP/devices" | sort -u)
+rm -rf "$TMP"
+
+if [ -z "$LIST" ]; then
+	zenity --info --title="$TITLE" --width=460 \
+		--text="Este equipo no necesita controladores adicionales.\n\nEl firmware de Wi-Fi, Bluetooth, gráficos y sonido ya viene incluido en FILINUX."
+	exit 0
+fi
+
+ROWS=()
+while read -r line; do
+	pkg=${line%%[ ,]*}
+	[ -n "$pkg" ] || continue
+	if echo "$RECOMMENDED" | grep -qx "$pkg"; then
+		ROWS+=(TRUE "$pkg" "Recomendado")
+	else
+		ROWS+=(FALSE "$pkg" "")
+	fi
+done <<< "$LIST"
+
+SEL=$(zenity --list --checklist --title="$TITLE" --width=640 --height=420 \
+	--text="El firmware más común ya viene instalado.\nEstos controladores adicionales están disponibles para tu equipo:" \
+	--column="" --column="Controlador" --column="" \
+	--print-column=2 --separator=" " "${ROWS[@]}") || exit 0
+
+[ -n "$SEL" ] || { zenity --info --title="$TITLE" --text="No has marcado nada."; exit 0; }
+
+live_warning
+# shellcheck disable=SC2086
+if run_helper drivers $SEL; then
+	zenity --info --title="$TITLE" --width=400 \
+		--text="Instalación terminada.\n\nReinicia el equipo para que los controladores se activen."
+fi

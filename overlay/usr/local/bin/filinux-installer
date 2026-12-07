@@ -1,0 +1,4 @@
+#!/bin/sh
+# Abre el instalador Calamares con permisos de administrador
+exec pkexec env DISPLAY="$DISPLAY" XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
+	QT_QPA_PLATFORM=xcb calamares "$@"

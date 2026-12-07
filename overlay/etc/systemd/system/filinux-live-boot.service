@@ -1,0 +1,14 @@
+[Unit]
+Description=FILINUX live: zona horaria y permisos
+ConditionKernelCommandLine=boot=casper
+DefaultDependencies=no
+After=local-fs.target
+Before=polkit.service display-manager.service lightdm.service sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/filinux/live-boot-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

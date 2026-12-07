@@ -1,0 +1,21 @@
+#!/bin/sh
+# Calamares (dentro del sistema instalado): instala el paquete GRUB que
+# corresponda (UEFI o BIOS) desde la propia ISO, sin necesitar Internet.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+POOL=/cdrom/pool/filinux
+if [ -d /sys/firmware/efi ]; then
+	PKG=grub-efi-amd64
+else
+	PKG=grub-pc
+	echo "grub-pc grub-pc/install_devices_empty boolean true" | debconf-set-selections
+	echo "grub-pc grub-pc/install_devices multiselect" | debconf-set-selections
+fi
+DEB=$(ls "$POOL"/${PKG}_*.deb 2>/dev/null | head -n1)
+if [ -z "$DEB" ]; then
+	echo "AVISO: no se encuentra $PKG en $POOL; se usan los binarios de GRUB ya instalados." >&2
+	exit 0
+fi
+echo "Instalando $DEB"
+dpkg -i "$DEB" || { echo "AVISO: dpkg -i $PKG devolvió error" >&2; dpkg --configure -a || true; }
+exit 0

@@ -1,0 +1,20 @@
+# Ajustes por defecto del escritorio MATE en FILINUX
+[org.mate.background]
+picture-filename='/usr/share/backgrounds/filinux/filinux-wallpaper.jpg'
+picture-options='zoom'
+primary-color='#07121d'
+secondary-color='#07121d'
+
+[org.mate.interface]
+icon-theme='FILINUX'
+gtk-theme='BlackMATE'
+
+[org.mate.Marco.general]
+theme='BlackMATE'
+
+# Panel clásico de MATE (solo con elementos incluidos) y el icono de FILINUX en el menú
+[org.mate.panel]
+default-layout='default'
+
+[org.mate.panel.menubar]
+icon-name='start-here'

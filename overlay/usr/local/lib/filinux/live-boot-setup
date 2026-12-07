@@ -1,0 +1,37 @@
+#!/bin/sh
+# FILINUX: ajustes del sistema LIVE al arrancar (zona horaria y permisos)
+grep -qw 'boot=casper' /proc/cmdline || exit 0
+for x in $(cat /proc/cmdline); do
+	case "$x" in
+		filinux.tz=*) TZ_SEL="${x#filinux.tz=}" ;;
+		keyboard-configuration/layoutcode=*) KBD_SEL="${x#keyboard-configuration/layoutcode=}" ;;
+	esac
+done
+if [ -n "${TZ_SEL:-}" ] && [ -f "/usr/share/zoneinfo/${TZ_SEL}" ]; then
+	ln -sf "/usr/share/zoneinfo/${TZ_SEL}" /etc/localtime
+	echo "${TZ_SEL}" > /etc/timezone
+fi
+# Teclado elegido en el menú de arranque: también para X11/systemd-localed
+if [ -n "${KBD_SEL:-}" ]; then
+	mkdir -p /etc/X11/xorg.conf.d
+	cat > /etc/X11/xorg.conf.d/00-keyboard.conf <<KBD
+Section "InputClass"
+	Identifier "system-keyboard"
+	MatchIsKeyboard "on"
+	Option "XkbLayout" "${KBD_SEL}"
+	Option "XkbModel" "pc105"
+EndSection
+KBD
+	sed -i "s/^XKBLAYOUT=.*/XKBLAYOUT=\"${KBD_SEL}\"/" /etc/default/keyboard
+	echo "XKBLAYOUT=${KBD_SEL}" > /etc/vconsole.conf
+fi
+# En el live, el usuario "filinux" puede administrar sin contraseña
+mkdir -p /etc/polkit-1/rules.d
+cat > /etc/polkit-1/rules.d/49-filinux-live.rules <<'RULES'
+polkit.addRule(function(action, subject) {
+    if (subject.user == "filinux" && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
+RULES
+exit 0

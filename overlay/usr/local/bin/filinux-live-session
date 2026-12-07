@@ -1,0 +1,29 @@
+#!/bin/sh
+# Al iniciar sesión en el LIVE: icono del instalador y ajustes de la sesión
+grep -qw 'boot=casper' /proc/cmdline || exit 0
+
+# Teclado elegido en el menú de arranque
+for x in $(cat /proc/cmdline); do
+	case "$x" in keyboard-configuration/layoutcode=*) setxkbmap "${x#keyboard-configuration/layoutcode=}" 2>/dev/null || true ;; esac
+done
+
+gsettings set org.mate.screensaver lock-enabled false 2>/dev/null || true
+gsettings set org.mate.screensaver idle-activation-enabled false 2>/dev/null || true
+gsettings set org.mate.power-manager sleep-display-ac 0 2>/dev/null || true
+gsettings set org.mate.power-manager sleep-computer-ac 0 2>/dev/null || true
+# Que la pantalla no se apague durante la instalación
+xset s off -dpms 2>/dev/null || true
+
+# Icono "Instalar FILINUX" en el escritorio
+xdg-user-dirs-update 2>/dev/null || true
+DESK=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")
+mkdir -p "$DESK"
+cp -f /usr/share/applications/filinux-installer.desktop "$DESK/"
+chmod +x "$DESK/filinux-installer.desktop"
+gio set "$DESK/filinux-installer.desktop" metadata::trusted true 2>/dev/null || true
+
+# "Instalar FILINUX" en el menú de arranque: abrir el instalador
+if grep -qw 'filinux.install' /proc/cmdline; then
+	sleep 5
+	exec /usr/local/bin/filinux-installer
+fi
